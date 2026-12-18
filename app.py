@@ -193,7 +193,7 @@ if st.button(
 
     graph1, graph2, graph3 = st.columns(3)
 
-    # GRAPH 1: TEMPERATURE GAUGE
+    # GRAPH 1: TEMPERATURE SPEEDOMETER GAUGE
 
     with graph1:
 
@@ -235,27 +235,107 @@ if st.button(
             use_container_width=True
         )
 
-    # GRAPH 2: TEMPERATURE THERMOMETER
+    # GRAPH 2: DIGITAL THERMOMETER
 
     with graph2:
 
-        st.subheader("🌤️ Temperature Level")
+        st.subheader("🌡️ Digital Thermometer")
 
-        thermometer_data = pd.DataFrame({
-            "Temperature": [float(prediction)]
-        })
+        minimum_temp = -20
+        maximum_temp = 60
 
-        st.bar_chart(
-            thermometer_data,
-            y="Temperature",
-            height=200
+        thermometer_value = max(
+            minimum_temp,
+            min(float(prediction), maximum_temp)
         )
 
-        st.caption(
-            f"Predicted temperature: {prediction:.2f} °C"
+        thermometer = go.Figure()
+
+        # Thermometer outer tube
+
+        thermometer.add_shape(
+            type="rect",
+            x0=0.42, x1=0.58,
+            y0=0.10, y1=0.85,
+            line=dict(color="#245B87", width=3),
+            fillcolor="#EAF6FF"
         )
 
-    # GRAPH 3: TEMPERATURE BAR CHART
+        # Temperature filling
+
+        fill_height = (
+            (thermometer_value - minimum_temp)
+            / (maximum_temp - minimum_temp)
+        )
+
+        thermometer.add_shape(
+            type="rect",
+            x0=0.45, x1=0.55,
+            y0=0.10,
+            y1=0.10 + (0.75 * fill_height),
+            line=dict(width=0),
+            fillcolor="#367EAD"
+        )
+
+        # Thermometer bulb
+
+        thermometer.add_shape(
+            type="circle",
+            x0=0.36, x1=0.64,
+            y0=0.00, y1=0.20,
+            line=dict(color="#245B87", width=2),
+            fillcolor="#367EAD"
+        )
+
+        # Temperature labels
+
+        thermometer.add_annotation(
+            x=0.72,
+            y=0.85,
+            text="60°C",
+            showarrow=False,
+            font=dict(size=10, color="#173F63")
+        )
+
+        thermometer.add_annotation(
+            x=0.72,
+            y=0.10,
+            text="-20°C",
+            showarrow=False,
+            font=dict(size=10, color="#173F63")
+        )
+
+        thermometer.add_annotation(
+            x=0.5,
+            y=0.98,
+            text=f"<b>{prediction:.2f} °C</b>",
+            showarrow=False,
+            font=dict(size=17, color="#173F63")
+        )
+
+        thermometer.update_layout(
+            height=200,
+            xaxis=dict(
+                range=[0, 1],
+                visible=False,
+                fixedrange=True
+            ),
+            yaxis=dict(
+                range=[0, 1],
+                visible=False,
+                fixedrange=True
+            ),
+            margin=dict(l=5, r=5, t=25, b=5),
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="rgba(0,0,0,0)"
+        )
+
+        st.plotly_chart(
+            thermometer,
+            use_container_width=True
+        )
+
+    # GRAPH 3: TEMPERATURE INDICATOR
 
     with graph3:
 
