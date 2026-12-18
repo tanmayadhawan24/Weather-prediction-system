@@ -193,7 +193,7 @@ if st.button(
 
     graph1, graph2, graph3 = st.columns(3)
 
-    # GRAPH 1: TEMPERATURE SPEEDOMETER GAUGE
+    # GRAPH 1: TEMPERATURE GAUGE
 
     with graph1:
 
@@ -235,73 +235,62 @@ if st.button(
             use_container_width=True
         )
 
-    # GRAPH 2: TEMPERATURE DONUT CHART
+    # GRAPH 2: TEMPERATURE COMPARISON GRAPH
 
     with graph2:
 
-        st.subheader("🍩 Temperature Donut Chart")
+        st.subheader("📊 Temperature Comparison")
 
-        minimum_temp = -20
-        maximum_temp = 60
+        comparison = go.Figure()
 
-        # Convert prediction into a display percentage
+        comparison.add_trace(go.Bar(
+            x=[float(prediction)],
+            y=["Predicted"],
+            orientation="h",
+            marker=dict(
+                color="#245B87",
+                line=dict(color="#173F63", width=1)
+            ),
+            text=[f"{prediction:.2f} °C"],
+            textposition="auto",
+            name="Predicted Temperature"
+        ))
 
-        temperature_percentage = (
-            (float(prediction) - minimum_temp)
-            / (maximum_temp - minimum_temp)
-        ) * 100
-
-        temperature_percentage = max(
-            0,
-            min(temperature_percentage, 100)
+        comparison.add_vline(
+            x=25,
+            line_dash="dash",
+            line_color="#367EAD",
+            line_width=2,
+            annotation_text="25°C Reference",
+            annotation_position="top"
         )
 
-        remaining_percentage = 100 - temperature_percentage
-
-        donut = go.Figure(data=[go.Pie(
-            labels=[
-                "Predicted Temperature",
-                "Remaining Scale"
-            ],
-            values=[
-                temperature_percentage,
-                remaining_percentage
-            ],
-            hole=0.70,
-            marker=dict(
-                colors=["#245B87", "#D4E8FA"],
-                line=dict(color="#F8FCFF", width=2)
-            ),
-            textinfo="none",
-            hovertemplate="%{label}<extra></extra>"
-        )])
-
-        donut.update_layout(
+        comparison.update_layout(
             height=200,
-            showlegend=False,
-            margin=dict(l=5, r=5, t=15, b=5),
+            margin=dict(l=10, r=10, t=35, b=30),
             paper_bgcolor="rgba(0,0,0,0)",
-            annotations=[
-                dict(
-                    text=f"<b>{prediction:.2f}°C</b>",
-                    x=0.5,
-                    y=0.5,
-                    font=dict(
-                        size=21,
-                        color="#173F63"
-                    ),
-                    showarrow=False
-                )
-            ]
+            plot_bgcolor="rgba(0,0,0,0)",
+            showlegend=False,
+            xaxis_title="Temperature (°C)",
+            yaxis_title="",
+            xaxis=dict(
+                range=[-20, 60],
+                gridcolor="#C5D9EB",
+                zerolinecolor="#AFCBE8"
+            ),
+            yaxis=dict(
+                showgrid=False
+            )
         )
 
         st.plotly_chart(
-            donut,
+            comparison,
             use_container_width=True
         )
 
         st.caption(
-            "Predicted temperature on a -20°C to 60°C display scale."
+            "The dashed line represents a 25°C reference, "
+            "not the actual temperature."
         )
 
     # GRAPH 3: TEMPERATURE INDICATOR
