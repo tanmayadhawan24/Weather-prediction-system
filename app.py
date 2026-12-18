@@ -235,104 +235,73 @@ if st.button(
             use_container_width=True
         )
 
-    # GRAPH 2: DIGITAL THERMOMETER
+    # GRAPH 2: TEMPERATURE DONUT CHART
 
     with graph2:
 
-        st.subheader("🌡️ Digital Thermometer")
+        st.subheader("🍩 Temperature Donut Chart")
 
         minimum_temp = -20
         maximum_temp = 60
 
-        thermometer_value = max(
-            minimum_temp,
-            min(float(prediction), maximum_temp)
-        )
+        # Convert prediction into a display percentage
 
-        thermometer = go.Figure()
-
-        # Thermometer outer tube
-
-        thermometer.add_shape(
-            type="rect",
-            x0=0.42, x1=0.58,
-            y0=0.10, y1=0.85,
-            line=dict(color="#245B87", width=3),
-            fillcolor="#EAF6FF"
-        )
-
-        # Temperature filling
-
-        fill_height = (
-            (thermometer_value - minimum_temp)
+        temperature_percentage = (
+            (float(prediction) - minimum_temp)
             / (maximum_temp - minimum_temp)
+        ) * 100
+
+        temperature_percentage = max(
+            0,
+            min(temperature_percentage, 100)
         )
 
-        thermometer.add_shape(
-            type="rect",
-            x0=0.45, x1=0.55,
-            y0=0.10,
-            y1=0.10 + (0.75 * fill_height),
-            line=dict(width=0),
-            fillcolor="#367EAD"
-        )
+        remaining_percentage = 100 - temperature_percentage
 
-        # Thermometer bulb
+        donut = go.Figure(data=[go.Pie(
+            labels=[
+                "Predicted Temperature",
+                "Remaining Scale"
+            ],
+            values=[
+                temperature_percentage,
+                remaining_percentage
+            ],
+            hole=0.70,
+            marker=dict(
+                colors=["#245B87", "#D4E8FA"],
+                line=dict(color="#F8FCFF", width=2)
+            ),
+            textinfo="none",
+            hovertemplate="%{label}<extra></extra>"
+        )])
 
-        thermometer.add_shape(
-            type="circle",
-            x0=0.36, x1=0.64,
-            y0=0.00, y1=0.20,
-            line=dict(color="#245B87", width=2),
-            fillcolor="#367EAD"
-        )
-
-        # Temperature labels
-
-        thermometer.add_annotation(
-            x=0.72,
-            y=0.85,
-            text="60°C",
-            showarrow=False,
-            font=dict(size=10, color="#173F63")
-        )
-
-        thermometer.add_annotation(
-            x=0.72,
-            y=0.10,
-            text="-20°C",
-            showarrow=False,
-            font=dict(size=10, color="#173F63")
-        )
-
-        thermometer.add_annotation(
-            x=0.5,
-            y=0.98,
-            text=f"<b>{prediction:.2f} °C</b>",
-            showarrow=False,
-            font=dict(size=17, color="#173F63")
-        )
-
-        thermometer.update_layout(
+        donut.update_layout(
             height=200,
-            xaxis=dict(
-                range=[0, 1],
-                visible=False,
-                fixedrange=True
-            ),
-            yaxis=dict(
-                range=[0, 1],
-                visible=False,
-                fixedrange=True
-            ),
-            margin=dict(l=5, r=5, t=25, b=5),
+            showlegend=False,
+            margin=dict(l=5, r=5, t=15, b=5),
             paper_bgcolor="rgba(0,0,0,0)",
-            plot_bgcolor="rgba(0,0,0,0)"
+            annotations=[
+                dict(
+                    text=f"<b>{prediction:.2f}°C</b>",
+                    x=0.5,
+                    y=0.5,
+                    font=dict(
+                        size=21,
+                        color="#173F63"
+                    ),
+                    showarrow=False
+                )
+            ]
         )
 
         st.plotly_chart(
-            thermometer,
+            donut,
             use_container_width=True
+        )
+
+        st.caption(
+            "Predicted temperature on a -20°C to 60°C display scale."
         )
 
     # GRAPH 3: TEMPERATURE INDICATOR
