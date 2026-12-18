@@ -321,40 +321,40 @@ if st.button(
     st.divider()
 
 # --------------------------------------------------
-# 8. ABOUT THIS PROJECT
+# 8. ABOUT THIS PROJECT (COLLAPSIBLE)
 # --------------------------------------------------
 
-st.header("🌿 About This Project")
+with st.expander("🌿 About This Project"):
 
-st.write(
-    "The Weather Prediction System is a machine learning "
-    "application that estimates the average temperature "
-    "of a selected city using historical weather data."
-)
+    st.write(
+        "The Weather Prediction System is a machine learning "
+        "application that estimates the average temperature "
+        "of a selected city using historical weather data."
+    )
 
-st.subheader("🛠️ Technologies Used")
+    st.subheader("🛠️ Technologies Used")
 
-st.write(
-    "Python | Pandas | Scikit-learn | Random Forest "
-    "Regression | Streamlit"
-)
+    st.write(
+        "Python | Pandas | Scikit-learn | Random Forest "
+        "Regression | Streamlit"
+    )
 
-st.subheader("🎯 Project Objective")
+    st.subheader("🎯 Project Objective")
 
-st.write(
-    "To analyse historical weather patterns and estimate "
-    "average temperatures based on city, year and month."
-)
+    st.write(
+        "To analyse historical weather patterns and estimate "
+        "average temperatures based on city, year and month."
+    )
 
-st.subheader("🌱 Future Scope")
+    st.subheader("🌱 Future Scope")
 
-st.markdown("""
-- Integration with real-time weather APIs.
-- Rainfall and weather condition prediction.
-- Weather alerts and notifications.
-- Smart farming and agricultural applications.
-- Support for more cities and countries.
-""")
+    st.markdown("""
+    - Integration with real-time weather APIs.
+    - Rainfall and weather condition prediction.
+    - Weather alerts and notifications.
+    - Smart farming and agricultural applications.
+    - Support for more cities and countries.
+    """)
 
 st.divider()
 
